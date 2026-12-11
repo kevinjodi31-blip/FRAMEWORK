@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantech HR framework</title>
+<meta name="claude:search" content="Framework dan cara berpikir HR 30 hari pertama untuk Jr HR Manager Fantech Indonesia, mendukung profitabilitas 2027. Halaman dokumen dengan peta strategi berlapis, mesin berpikir lima pertanyaan, daftar data yang dibutuhkan beserta level aksesnya, empat pilar HR, enam area diagnostik, roadmap 30 dan 90 hari, quick wins, dashboard, dan prinsip kerja. Mirip playbook onboarding HR atau HR transformation blueprint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: dokumen kerja untuk CEO dan diri sendiri, padat dan bisa di-scan
+   IDEA atlas plate: satu peta berlapis dari bisnis ke HR ke eksekusi, dibaca seperti peta navigasi
+   PICTURE tiga strip pada satu sumbu: arah bisnis, empat pilar, ritme 30 hari dengan checkpoint CEO
+   COLOUR deep sea #0a2540, sky #8fd3ff, putih, signal pink #ff5c8a untuk checkpoint dan peringatan
+   TYPE Hanken Grotesk 300 besar untuk judul, Hanken Grotesk untuk teks
+   LAYOUT hero navy full width dengan peta tiga strip; di bawahnya bagian putih, tiap bagian teks + grafik; HP: semua menumpuk */
+:root{color-scheme:light dark;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--bg:light-dark(#ffffff,#071a2e);--ink:light-dark(#0a2540,#eaf4ff);--mute:light-dark(#4b6279,#a7bfd6);--line:light-dark(#d9e5ef,#1d3a58);--panel:light-dark(#f1f8fd,#0d2945);--sk:light-dark(#0a6aa3,#8fd3ff);--pk:light-dark(#cf1f57,#ff7ea2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px)}
+h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+ul,ol{margin:0;padding-left:20px}
+li{margin:2px 0}
+.lead{font-size:18px;color:var(--mute);max-width:72ch}
+.hero{background:var(--sea);color:#fff}
+.hero .lead{color:#cfe6f7}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:30px}
+.mis{display:grid;gap:8px}
+.mi{border:1px solid #24486d;border-radius:10px;padding:10px 14px;background:#0e3054}
+.mi b{color:var(--sky);display:block}
+.mi span{font-size:14px;color:#cfe6f7}
+.atlas{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:8px 10px;align-items:stretch}
+.lab{font-size:14px;color:#a9cbe6;align-self:center}
+.st{background:#0f3358;border-radius:8px;padding:12px;font-size:14px;line-height:1.35;position:relative}
+.st b{display:block;font-size:15px;color:#fff}
+.st small{color:#a9cbe6;font-size:13px}
+.r1 .st{background:#123b66;min-height:96px}
+.r1 .st:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;border:6px solid transparent;border-left-color:var(--sky);transform:translateY(-50%)}
+.r2 .st{background:var(--sky);color:var(--sea)}
+.r2 .st b{color:var(--sea)}
+.r2 .st small{color:#24486d}
+.r3 .st{background:#0b2a4a;border:1px solid #24486d}
+.ck{display:inline-block;margin-top:6px;background:var(--pink);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600}
+.row{display:contents}
+.note{font-size:13px;color:#a9cbe6;margin-top:14px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:2px solid var(--sk)}
+.scroll{overflow-x:auto}
+@media(max-width:899px){.nav{position:static}}
+section{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card p,.card li{font-size:15px}
+.k{font-size:13px;color:var(--mute);margin:10px 0 2px;font-weight:600}
+.think{background:var(--panel);border-left:3px solid var(--sk);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;max-width:80ch}
+.think b{color:var(--sk)}
+.warn{border-left-color:var(--pk)}
+.warn b{color:var(--pk)}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.q{background:var(--sea);color:#fff;border-radius:12px;padding:14px;position:relative}
+.q i{font-style:normal;font-size:30px;font-weight:300;color:var(--sky);display:block;line-height:1}
+.q b{display:block;margin:6px 0 4px;font-size:16px}
+.q ul{font-size:14px;color:#cfe6f7;padding-left:16px}
+.q.root{background:var(--pink)}
+.q.root i{color:#fff}
+.q.root ul{color:#fff}
+.dims{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.dim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.dim b{display:block;color:var(--pk)}
+.cascade{display:grid;gap:6px}
+.cs{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:10px;color:#fff}
+.cs span{font-size:13px;opacity:.85}
+.cs b{font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phase{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,.8fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.phase:first-of-type{border-top:0}
+.ph{font-size:30px;font-weight:300;line-height:1}
+.ph small{display:block;font-size:14px;color:var(--mute);margin-top:6px;font-weight:600}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;font-size:15px}
+.day b{white-space:nowrap;color:var(--sk)}
+.day.c b{color:var(--pk)}
+.dl{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.sc{border-radius:8px;padding:8px;font-size:13px;line-height:1.3;color:#fff}
+.sc b{display:block;font-size:20px;font-weight:300}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--panel);border-radius:8px;padding:10px 12px;line-height:1.7;overflow-x:auto}
+.bar{height:10px;background:var(--sk);border-radius:4px}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--panel);border:1px solid var(--line);margin:2px 4px 2px 0}
+.pill.p1{background:var(--pink);color:#fff;border-color:var(--pink)}
+.pill.vh{background:var(--sea);color:#fff;border-color:var(--sea)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--sk)}
+.close{background:var(--sea);color:#fff}
+.close .lead{color:#cfe6f7}
+.princ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.pr{border-top:3px solid var(--sky);padding-top:10px}
+.pr b{font-size:20px;font-weight:300;display:block;line-height:1.15}
+.pr span{font-size:14px;color:#cfe6f7}
+@media(max-width:1000px){.loop,.dims{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4,.princ{grid-template-columns:repeat(2,minmax(0,1fr))}.phase{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.phase .ph{grid-column:1/-1}}
+@media(max-width:760px){.top,.two,.grid3{grid-template-columns:minmax(0,1fr)}.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas .lab{grid-column:1/-1;margin-top:6px}.r1 .st::after{display:none}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.loop,.dims,.grid4,.princ,.phase{grid-template-columns:minmax(0,1fr)}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.sc{font-size:0}.sc b{font-size:18px}.cs{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.r3 .ck{animation:pulse 2.4s ease-in-out 1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+<div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Fantech 2027: framework dan cara berpikir HR untuk 30 hari pertama</h1>
+   <p class="lead" style="margin-top:14px">HR membangun organisasi yang accountable, leader yang mandiri, dan people yang produktif, supaya profitabilitas dan efisiensi operasional 2027 tercapai. Caranya: pahami dulu, diagnosis dulu, ukur dulu, sepakati dulu, baru ubah.</p>
+   <p style="font-size:14px;color:#a9cbe6;margin:0">Posisi: Jr HR Manager · Periode: 30 hari pertama, lanjut roadmap 90 hari</p>
+  </div>
+  <div class="mis">
+   <div class="mi"><b>Make people accountable</b><span>Tiap karyawan paham tanggung jawab, target, kewenangan, dan kontribusinya.</span></div>
+   <div class="mi"><b>Make leaders independent</b><span>Leader mampu merencanakan, mengeksekusi, mengontrol, mengevaluasi, dan mempertanggungjawabkan hasil tim.</span></div>
+   <div class="mi"><b>Make people productive</b><span>Investasi SDM menghasilkan kontribusi bisnis yang terukur.</span></div>
+  </div>
+ </div>
+
+ <div class="atlas" aria-label="Peta framework: arah bisnis, empat pilar, ritme 30 hari">
+  <div class="row r1">
+   <div class="lab">Arah bisnis turun ke HR</div>
+   <div class="st"><small>Business</small><b>Maximize profitability</b></div>
+   <div class="st"><small>Operational</small><b>Increase operational efficiency</b></div>
+   <div class="st"><small>Organizational</small><b>Accountable &amp; productive organization</b></div>
+   <div class="st"><small>HR</small><b>Strategic HR management system</b></div>
+  </div>
+  <div class="row r2">
+   <div class="lab">Empat pilar yang dibangun</div>
+   <div class="st"><small>Pilar 1</small><b>Organizational effectiveness</b>Struktur, jobdesc, kewenangan</div>
+   <div class="st"><small>Pilar 2</small><b>Performance management</b>KPI perusahaan → divisi → individu</div>
+   <div class="st"><small>Pilar 3</small><b>Leadership &amp; people development</b>Leader yang plan, eksekusi, kontrol</div>
+   <div class="st"><small>Pilar 4</small><b>HR governance &amp; operational excellence</b>Aturan, SOP, kontrol HR</div>
+  </div>
+  <div class="row r3">
+   <div class="lab">Ritme 30 hari</div>
+   <div class="st"><b>Day 1–7 · Understand &amp; diagnose</b><small>Bisnis, struktur, kondisi HR, ekspektasi</small><br><span class="ck">CEO update D7</span></div>
+   <div class="st"><b>Day 8–14 · Analyze &amp; prioritize</b><small>Akar masalah dan prioritas</small><br><span class="ck">Diagnostic review D14</span></div>
+   <div class="st"><b>Day 15–21 · Design &amp; initiate</b><small>Rancang sistem, jalankan quick wins</small><br><span class="ck">Initiative review D21</span></div>
+   <div class="st"><b>Day 22–30 · Align, validate &amp; execute</b><small>Validasi, roadmap 90 hari</small><br><span class="ck">Executive review D30</span></div>
+  </div>
+ </div>
+ <p class="note">Prioritas bisnis: profitability dan operational efficiency. Prioritas people: Sales Division dan Customer Care.</p>
+</div>
+</header>
+
+<nav class="nav" aria-label="Bagian"><div class="scroll">
+ <a href="#konteks">Konteks</a><a href="#berpikir">Cara berpikir</a><a href="#cascade">Alignment</a><a href="#data">Data &amp; akses</a><a href="#pilar">Empat pilar</a><a href="#diagnostik">Enam area diagnostik</a><a href="#roadmap">Roadmap 30 hari</a><a href="#meeting">Meeting</a><a href="#quick">Quick wins &amp; dashboard</a><a href="#90">90 hari &amp; Day 30</a><a href="#rambu">Rambu</a>
+</div></nav>
+
+<main>
+<section id="konteks" class="band"><div class="wrap two">
+ <div>
+  <h2>Tujuh masalah CEO berakar di lima dimensi, dan tiap dimensi punya pilar yang menjawabnya</h2>
+  <p>Arahan CEO: tahun 2027 Fantech fokus mengoptimalkan bisnis yang sudah terbentuk, memperdalam penetrasi pasar di area eksisting, menaikkan market share, dan memaksimalkan profitabilitas.</p>
+  <p><b>Objective transformasi HR:</b> membangun fondasi HR yang meningkatkan efektivitas organisasi, produktivitas tenaga kerja, akuntabilitas leadership, dan efisiensi operasional untuk target profitabilitas 2027.</p>
+  <div class="think"><b>Cara berpikir:</b> jangan baca tujuh masalah ini sebagai tujuh proyek terpisah. Hampir semuanya bermuara pada satu hal: tanggung jawab dan ukuran kerja belum jelas. Kalau accountability beres, SOP, KPI, dan leadership punya pijakan.</div>
+ </div>
+ <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Masalah dari CEO</th><th>Dimensi akar</th><th>Pilar penjawab</th></tr></thead>
+   <tbody>
+    <tr><td>SOP belum optimal</td><td>Process</td><td>4 · Governance</td></tr>
+    <tr><td>Budaya kerja dan accountability belum konsisten</td><td>System, Leadership</td><td>1 · Org effectiveness, 2 · Performance</td></tr>
+    <tr><td>Controlling dan monitoring belum optimal</td><td>System</td><td>2 · Performance</td></tr>
+    <tr><td>Job description dan tanggung jawab belum pasti</td><td>Structure</td><td>1 · Org effectiveness</td></tr>
+    <tr><td>Training dan pengembangan belum terstruktur</td><td>People</td><td>3 · Leadership &amp; people dev</td></tr>
+    <tr><td>HR belum jadi strategic business partner</td><td>System, Process</td><td>4 · Governance (dan seluruh framework)</td></tr>
+    <tr><td>Leader menunggu arahan, belum mandiri menyusun action plan</td><td>Leadership</td><td>3 · Leadership &amp; people dev</td></tr>
+   </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--mute);margin-top:8px">Pemetaan dimensi dan pilar ini hipotesis awal, divalidasi lewat diagnosis Day 1–14.</p>
+ </div>
+</div></section>
+
+<section id="berpikir" class="band"><div class="wrap">
+ <h2>Setiap masalah lewat lima pertanyaan yang sama, dan solusi baru boleh muncul di pertanyaan kelima</h2>
+ <p class="lead">Ini mesin berpikirnya. Pakai untuk tiap isu di issue register, tiap interview, dan tiap rekomendasi ke CEO.</p>
+ <div class="loop">
+  <div class="q"><i>1</i><b>What is happening?</b><ul><li>Apa yang sedang terjadi?</li><li>Bagaimana proses kerja berjalan?</li><li>Bagaimana performa tiap divisi?</li><li>Apakah karyawan paham pekerjaannya?</li></ul></div>
+  <div class="q"><i>2</i><b>What is supposed to happen?</b><ul><li>Target yang seharusnya dicapai?</li><li>Tanggung jawab tiap posisi?</li><li>Standar kerja yang diharapkan?</li><li>Siapa yang seharusnya bertanggung jawab?</li></ul></div>
+  <div class="q"><i>3</i><b>What is the gap?</b><ul><li>Target tidak tercapai?</li><li>SOP tidak tersedia?</li><li>Pekerjaan tumpang tindih?</li><li>Kemampuan leader belum memadai?</li><li>Pengawasan belum berjalan?</li></ul></div>
+  <div class="q root"><i>4</i><b>Why is it happening?</b><ul><li>Cari akar, bukan gejala</li><li>Uji lewat lima dimensi di bawah</li></ul></div>
+  <div class="q"><i>5</i><b>What should we do next?</b><ul><li>Perbaiki segera vs bangun sistematis</li><li>Siapa PIC, kapan selesai?</li><li>Ukuran keberhasilan?</li><li>Dampak ke bisnis?</li></ul></div>
+ </div>
+ <div class="dims">
+  <div class="dim"><b>People</b>Kompetensi, perilaku, kedisiplinan, kapasitas</div>
+  <div class="dim"><b>Process</b>SOP, workflow, mekanisme approval</div>
+  <div class="dim"><b>Structure</b>Pembagian fungsi, kewenangan, tanggung jawab</div>
+  <div class="dim"><b>Leadership</b>Mengarahkan, merencanakan, mengontrol tim</div>
+  <div class="dim"><b>System</b>KPI, reward, punishment, performance monitoring</div>
+ </div>
+ <div class="grid2" style="margin-top:20px">
+  <div class="think" style="margin:0"><b>Contoh pakai:</b> "Leader menunggu arahan." (1) Manager jarang punya action plan sendiri. (2) Seharusnya tiap Manager punya target bulanan dan rencana. (3) Gap: rencana tidak ada, review tidak rutin. (4) Uji lima dimensi: apakah karena kemampuan planning (People/Leadership), kewenangan tidak jelas (Structure), atau tidak ada yang menagih (System)? (5) Kalau akarnya System, solusinya weekly manager review, bukan training dulu.<br><span style="font-size:13px;color:var(--mute)">Ilustrasi cara pakai, bukan temuan.</span></div>
+  <div class="think warn" style="margin:0"><b>Rambu utama:</b> jangan langsung kasih solusi sebelum akar masalah dipahami. Training tanpa competency gap analysis dan KPI tanpa job accountability adalah dua jebakan paling umum.</div>
+ </div>
+</div></section>
+
+<section id="cascade" class="band"><div class="wrap two">
+ <div>
+  <h2>Sebelum mengubah sistem HR, pahami dulu bagaimana Fantech menghasilkan uang</h2>
+  <p>HR harus memastikan organisasi punya orang yang tepat, mengerjakan pekerjaan yang tepat, dengan tanggung jawab jelas, kompetensi sesuai, dan output yang mendukung tujuan bisnis.</p>
+  <div class="cascade">
+   <div class="cs" style="background:#0a2540"><span>Business</span><b>Maximize profitability</b></div>
+   <div class="cs" style="background:#123b66"><span>Operational</span><b>Increase operational efficiency</b></div>
+   <div class="cs" style="background:#1d5a8f"><span>Organizational</span><b>Build an accountable and productive organization</b></div>
+   <div class="cs" style="background:#0a6aa3"><span>HR</span><b>Build a strategic HR management system</b></div>
+  </div>
+  <div class="think"><b>Key question:</b> apakah struktur organisasi, jumlah manpower, kompetensi, dan sistem kerja saat ini sudah mendukung strategi profitability?</div>
+ </div>
+ <div class="card">
+  <h3>Checklist pemahaman bisnis, minggu pertama</h3>
+  <ul>
+   <li>Business model dan sumber pendapatan</li>
+   <li>Struktur dan kontribusi tiap Business Unit</li>
+   <li>Target bisnis 2027</li>
+   <li>Revenue dan gross profit per Business Unit</li>
+   <li>Area bisnis dengan kontribusi profit terbesar</li>
+   <li>Struktur biaya operasional</li>
+   <li>Distribusi manpower</li>
+   <li>Labor cost per divisi</li>
+   <li>Tantangan Sales dan Customer Care</li>
+   <li>Hubungan produktivitas karyawan dan profitabilitas</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="data" class="band"><div class="wrap">
+ <h2>Tanpa data, diagnosis cuma opini: ini data yang wajib dipegang dan level akses yang perlu diminta ke CEO</h2>
+ <p class="lead">Minta akses ini di CEO alignment Day 1 sebagai satu paket, lalu kunci di keputusan CEO nomor 4 (akses data keuangan dan operasional). Prinsipnya: minta seminimal yang dibutuhkan untuk analisis, bukan semua yang bisa diakses.</p>
+
+ <div class="grid4" style="margin-top:16px">
+  <div class="card"><span class="pill vh">A1</span><h3 style="margin-top:8px">Ringkasan agregat</h3><p>Angka total per divisi atau Business Unit, tanpa detail transaksi atau nama. Cukup untuk rasio produktivitas.</p></div>
+  <div class="card"><span class="pill vh">A2</span><h3 style="margin-top:8px">Read-only detail</h3><p>Lihat data per orang atau per transaksi, tanpa bisa mengubah. Untuk analisis workload, KPI, dan Sales &amp; CC.</p></div>
+  <div class="card"><span class="pill vh">A3</span><h3 style="margin-top:8px">Read + extract</h3><p>Bisa ekspor ke Excel untuk diolah. Wajib dicatat siapa ekspor apa, simpan di folder terbatas.</p></div>
+  <div class="card"><span class="pill p1">A4</span><h3 style="margin-top:8px">Kelola (edit)</h3><p>Ubah data master. Hanya untuk data milik HR sendiri: data karyawan, struktur, jobdesc, absensi.</p></div>
+ </div>
+
+ <div class="scroll" style="margin-top:18px">
+  <table class="stack">
+   <thead><tr><th>Kelompok</th><th>Data yang harus dipunya</th><th>Dipakai untuk</th><th>Pemilik data</th><th>Akses diminta</th><th>Butuh di</th></tr></thead>
+   <tbody>
+    <tr><td><b>Bisnis &amp; strategi</b></td><td>Target bisnis 2027, business plan, daftar Business Unit dan produk/layanan</td><td>Alignment strategi, cascade KPI</td><td>CEO</td><td>A2</td><td>Day 1–2</td></tr>
+    <tr><td><b>Keuangan</b></td><td>Revenue dan gross profit per Business Unit (12 bulan terakhir, bulanan), struktur biaya operasional, budget HR</td><td>Revenue/GP per employee, labor cost ratio, area profit terbesar</td><td>Finance</td><td>A1 (agregat per BU/divisi)</td><td>Day 2, Day 10</td></tr>
+    <tr><td><b>Organisasi</b></td><td>Struktur organisasi terbaru, reporting line, daftar posisi, Manager dan SPV, span of control</td><td>Org mapping, role duplication, RACI</td><td>HR / CEO</td><td>A4</td><td>Day 4</td></tr>
+    <tr><td><b>Manpower</b></td><td>Master data karyawan: divisi, jabatan, status (tetap/kontrak/outsourcing), masa kerja, lokasi; movement (masuk, keluar, mutasi, promosi); vacancy</td><td>Distribusi manpower, turnover, dashboard</td><td>HR</td><td>A4</td><td>Day 3–4</td></tr>
+    <tr><td><b>Labor cost</b></td><td>Total biaya tenaga kerja per divisi per bulan: gaji, tunjangan, BPJS, insentif, lembur</td><td>Labor cost ratio, labor cost per employee</td><td>HR payroll / Finance</td><td>A1 per divisi; A3 per orang hanya bila perlu, izin CEO</td><td>Day 10</td></tr>
+    <tr><td><b>Kehadiran &amp; lembur</b></td><td>Absensi, keterlambatan, cuti, jam lembur per orang per divisi</td><td>Workload, overtime cost, disiplin</td><td>HR</td><td>A4</td><td>Day 3, Day 10</td></tr>
+    <tr><td><b>Jobdesc &amp; kewenangan</b></td><td>Job description yang ada, matriks otorisasi/approval, SK penunjukan</td><td>Job accountability, gap PIC</td><td>HR / Manager</td><td>A4 (jobdesc), A2 (otorisasi)</td><td>Day 11</td></tr>
+    <tr><td><b>Kinerja</b></td><td>KPI divisi dan individu yang berjalan, hasil appraisal terakhir, laporan bulanan divisi, catatan SP/teguran</td><td>Performance gap, leadership assessment</td><td>Manager / HR</td><td>A2</td><td>Day 12–13</td></tr>
+    <tr><td><b>Sales</b></td><td>Target vs realisasi per sales, revenue dan GP per sales, pipeline, conversion, aktivitas (kunjungan/call), skema insentif</td><td>Sales productivity, efektivitas insentif</td><td>Sales Manager (CRM/sistem sales)</td><td>A2 + A3 rekap bulanan</td><td>Day 8–10</td></tr>
+    <tr><td><b>Customer Care</b></td><td>Volume tiket/komplain, response time, resolution time, FCR, CSAT, komplain berulang, tiket per agent</td><td>CC productivity, workload per agent</td><td>CC Manager (sistem tiket)</td><td>A2 + A3 rekap bulanan</td><td>Day 8–10</td></tr>
+    <tr><td><b>Governance</b></td><td>Peraturan Perusahaan/PKB, kebijakan HR, daftar SOP dan status pemakaiannya, skema reward &amp; punishment, jenjang karier</td><td>Governance gap, prioritas SOP</td><td>HR / process owner</td><td>A2 (A4 untuk dokumen HR)</td><td>Day 13</td></tr>
+    <tr><td><b>Rekrutmen &amp; training</b></td><td>Manpower request, waktu pemenuhan posisi, sumber kandidat, riwayat training dan biayanya</td><td>Recruitment SLA, training needs</td><td>HR</td><td>A4</td><td>Day 3, Day 19</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p style="font-size:13px;color:var(--mute);margin-top:8px">Pemilik data dan level akses di tabel ini usulan; sesuaikan dengan struktur dan sistem yang ada di Fantech.</p>
+
+ <div class="grid3" style="margin-top:18px">
+  <div class="think" style="margin:0"><b>Cara minta akses:</b> satu memo data request ke CEO berisi daftar data, tujuan pemakaian, level akses, dan PIC pemberi data. Setelah disetujui, CEO yang meneruskan ke Finance, Sales, dan CC, supaya permintaanmu tidak terkesan memeriksa divisi lain.</div>
+  <div class="think warn" style="margin:0"><b>Data sensitif:</b> gaji per orang, data pribadi, dan catatan disiplin tunduk pada UU Pelindungan Data Pribadi (UU 27/2022). Simpan di folder terbatas, jangan dikirim lewat chat pribadi, dan di presentasi tampilkan agregat, bukan nama.</div>
+  <div class="think" style="margin:0"><b>Kalau datanya belum ada:</b> itu sendiri temuan. Catat di issue register, bikin baseline manual dari sampel 1–3 bulan, dan tulis jelas di laporan bahwa angkanya estimasi.</div>
+ </div>
+</div></section>
+
+<section id="pilar" class="band"><div class="wrap">
+ <h2>Empat pilar mengelompokkan semua aktivitas HR, dan tiap pilar wajib menghasilkan output yang bisa dipakai</h2>
+ <div class="grid4" style="margin-top:16px">
+  <div class="card"><h3>1 · Organizational effectiveness</h3><p>Struktur, pembagian fungsi, kewenangan, dan tanggung jawab berjalan jelas.</p><div class="k">Area assessment</div><ul><li>Organizational structure</li><li>Job description</li><li>Job accountability</li><li>Span of control</li><li>Reporting line</li><li>Role duplication</li><li>Workload distribution</li><li>Decision-making authority</li></ul><div class="k">Output</div><ul><li>Organizational diagnostic</li><li>Organization structure review</li><li>Job description matrix</li><li>Responsibility assignment matrix</li><li>RACI matrix</li></ul></div>
+  <div class="card"><h3>2 · Performance management</h3><p>Pengukuran kinerja yang menghubungkan target perusahaan, divisi, leader, dan individu.</p><div class="k">Area assessment</div><ul><li>Company performance indicators</li><li>Department KPI</li><li>Individual KPI</li><li>Performance monitoring</li><li>Performance evaluation</li><li>Performance reporting</li><li>Corrective action mechanism</li></ul><div class="k">Output</div><ul><li>KPI framework</li><li>Performance monitoring dashboard</li><li>Monthly performance review</li><li>Performance improvement mechanism</li></ul></div>
+  <div class="card"><h3>3 · Leadership &amp; people development</h3><p>Leader mampu merencanakan, mengelola tim, mengontrol pekerjaan, dan mencapai target.</p><div class="k">Area assessment</div><ul><li>Strategic thinking</li><li>Planning capability</li><li>Execution capability</li><li>Monitoring and controlling</li><li>Problem-solving</li><li>People management</li><li>Decision-making</li><li>Accountability</li></ul><div class="k">Output</div><ul><li>Leadership assessment matrix</li><li>Training needs analysis</li><li>Competency gap analysis</li><li>Leadership development plan</li></ul></div>
+  <div class="card"><h3>4 · HR governance &amp; operational excellence</h3><p>Kepastian aturan, standar operasional, sistem pengelolaan karyawan, dan kontrol HR.</p><div class="k">Area assessment</div><ul><li>HR policies</li><li>Company regulations</li><li>SOP</li><li>Recruitment and selection</li><li>Attendance and discipline</li><li>Payroll and compensation</li><li>Reward and punishment</li><li>Career progression</li><li>Employee relations</li><li>Training and development</li></ul><div class="k">Output</div><ul><li>HR governance assessment</li><li>HR policy review</li><li>SOP prioritization matrix</li><li>HR compliance checklist</li><li>HR operational dashboard</li></ul></div>
+ </div>
+ <div class="think"><b>Urutan logisnya:</b> Pilar 1 dulu (siapa bertanggung jawab atas apa), baru Pilar 2 (bagaimana diukur), lalu Pilar 3 (apakah leader mampu menjalankannya), dengan Pilar 4 sebagai rel aturannya.</div>
+</div></section>
+
+<section id="diagnostik" class="band"><div class="wrap">
+ <h2>Enam area diagnostik: empat prioritas sangat tinggi, semuanya dimulai dari baseline data</h2>
+ <div class="grid3" style="margin-top:16px">
+  <div class="card"><span class="pill vh">Very high</span><h3 style="margin-top:8px">1 · Manpower &amp; labor productivity</h3><p>Investasi tenaga kerja harus menghasilkan kontribusi bisnis optimal.</p><ul><li>Manpower dan labor cost per divisi</li><li>Revenue dan gross profit per employee</li><li>Output per employee</li><li>Overtime cost</li><li>Workload distribution, manpower utilization</li></ul><div class="f" style="margin-top:10px">Revenue / employee = Total revenue ÷ Total employees<br>GP / employee = Total gross profit ÷ Total employees<br>Labor cost ratio = Total labor cost ÷ Revenue × 100%<br>Labor cost / employee = Total labor cost ÷ Total employees</div><p style="font-size:14px;margin-top:8px">Pertimbangkan beda karakter Business Unit, margin, workload, dan kontribusi fungsi. Output: Manpower productivity dashboard.</p></div>
+  <div class="card"><span class="pill vh">Very high</span><h3 style="margin-top:8px">2 · Struktur &amp; job accountability</h3><p>Tiap fungsi dan posisi punya tanggung jawab dan kewenangan jelas.</p><ul><li>Organizational structure, job description</li><li>Reporting line, span of control</li><li>Role duplication, accountability gaps</li><li>Decision-making authority</li></ul><div class="k">RACI</div><p style="font-size:15px"><b>R</b> Responsible · <b>A</b> Accountable · <b>C</b> Consulted · <b>I</b> Informed</p><div class="think" style="margin:8px 0 0"><b>Prinsip:</b> setiap aktivitas penting punya satu pihak yang accountable.</div><p style="font-size:14px;margin-top:8px">Output: Job description matrix, accountability matrix, RACI.</p></div>
+  <div class="card"><span class="pill vh">Very high</span><h3 style="margin-top:8px">3 · Leadership effectiveness</h3><p>Leadership yang mandiri, accountable, result-oriented. Delapan kompetensi: strategic thinking, planning, execution, monitoring, problem solving, people management, decision making, accountability.</p>
+   <div class="scale">
+    <div class="sc" style="background:#9fb3c6"><b>1</b>Tidak menunjukkan kemampuan</div>
+    <div class="sc" style="background:#6f8fae"><b>2</b>Butuh arahan intensif</div>
+    <div class="sc" style="background:#3f6d97"><b>3</b>Mampu dengan arahan tertentu</div>
+    <div class="sc" style="background:#1d5a8f"><b>4</b>Mandiri dan konsisten</div>
+    <div class="sc" style="background:#0a2540"><b>5</b>Bangun sistem, kembangkan orang</div>
+   </div>
+   <p style="font-size:14px">1 tidak menunjukkan kemampuan · 2 butuh arahan intensif · 3 mampu dengan arahan tertentu · 4 mandiri dan konsisten · 5 membangun sistem dan mengembangkan orang. Bukti: wawancara, kinerja, observasi, hasil kerja.</p><div class="k">Quick win: tiap Manager mulai punya</div><ul><li>Monthly business target</li><li>Monthly action plan</li><li>Weekly progress report</li><li>Issue &amp; risk register</li><li>Corrective action plan</li></ul></div>
+  <div class="card"><span class="pill">High</span><h3 style="margin-top:8px">4 · Performance management &amp; KPI</h3><p>Cascade: Company KPI → Department KPI → Individual KPI.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Divisi</th><th>Contoh indikator</th></tr></thead><tbody>
+    <tr><td>Sales</td><td>Revenue achievement, GP contribution, conversion rate, sales productivity</td></tr>
+    <tr><td>Customer Care</td><td>Response time, resolution time, first contact resolution, CSAT</td></tr>
+    <tr><td>Warehouse</td><td>Order accuracy, fulfillment time, inventory accuracy</td></tr>
+    <tr><td>Marketing</td><td>Qualified leads, CAC, marketing ROI</td></tr>
+    <tr><td>Finance</td><td>Reporting accuracy, closing SLA, financial control</td></tr>
+    <tr><td>HR</td><td>Recruitment SLA, payroll accuracy, labor productivity, turnover, HR service SLA</td></tr>
+   </tbody></table></div><p style="font-size:14px;margin-top:8px">Target ditentukan setelah baseline tervalidasi.</p></div>
+  <div class="card"><span class="pill">High</span><h3 style="margin-top:8px">5 · SOP, culture &amp; HR governance</h3><p>Kepastian standar kerja, peraturan, dan pengawasan. Assessment: company regulations, HR policies, ketersediaan dan implementasi SOP, attendance dan discipline, reward dan punishment, performance appraisal, career progression, employee relations.</p><div class="k">Prioritas SOP</div><p style="font-size:15px"><span class="pill p1">P1</span>Attendance &amp; discipline, performance monitoring, recruitment &amp; manpower request, workflow kritis Sales dan Customer Care</p><p style="font-size:15px"><span class="pill">P2</span>Performance appraisal, training &amp; development, promotion &amp; career progression</p><p style="font-size:15px"><span class="pill">P3</span>Engagement &amp; recognition</p><div class="think" style="margin:6px 0 0"><b>Batas peran:</b> HR pegang kerangka people governance; SOP teknis operasional tetap milik process owner.</div></div>
+  <div class="card"><span class="pill vh">Very high</span><h3 style="margin-top:8px">6 · Sales &amp; Customer Care</h3><p>Sales menghasilkan revenue yang sehat; Customer Care menjaga retention dan nilai bisnis.</p><div class="k">Sales</div><ul><li>Struktur manpower sales</li><li>Revenue dan GP per sales</li><li>Target achievement, conversion rate</li><li>Pipeline dan aktivitas sales</li><li>Sales leadership, efektivitas insentif</li></ul><div class="k">Customer Care</div><ul><li>Volume tiket dan komplain</li><li>Response time, resolution time, FCR</li><li>Customer satisfaction</li><li>Complaint recurrence</li><li>Workload dan produktivitas per agent</li><li>Kontribusi ke customer retention</li></ul></div>
+ </div>
+</div></section>
+
+<section id="roadmap" class="band"><div class="wrap">
+ <h2>Roadmap 30 hari: empat fase, tiap fase ditutup dengan checkpoint ke CEO</h2>
+ <p class="lead">Hari berwarna pink adalah titik temu dengan CEO atau management.</p>
+
+ <div class="phase">
+  <div class="ph">Day 1–7<small>Understand &amp; diagnose</small><p style="font-size:15px;margin-top:10px;color:var(--mute);font-weight:400">Pahami bisnis, struktur, kondisi HR, ekspektasi management.</p></div>
+  <div class="days">
+   <div class="day c"><b>Day 1</b><span>CEO alignment: arah bisnis 2027, ekspektasi ke HR, organizational challenges, sepakati prioritas 30–90 hari, pastikan dukungan dan akses data.</span></div>
+   <div class="day"><b>Day 2</b><span>Business understanding: business model, Business Unit, revenue dan profit contribution, struktur biaya, target 2027.</span></div>
+   <div class="day"><b>Day 3</b><span>HR internal assessment: meeting tim HR; review tanggung jawab, recruitment, payroll, attendance, employee relations, administrasi; kendala dan kebutuhan tim.</span></div>
+   <div class="day"><b>Day 4</b><span>Organizational mapping: struktur, manpower, Manager dan SPV, reporting line, potensi role duplication.</span></div>
+   <div class="day"><b>Day 5–6</b><span>Interview Manager: target divisi, tantangan, manpower dan produktivitas, leadership challenges.</span></div>
+   <div class="day c"><b>Day 7</b><span>Kompilasi temuan, initial issue register, masalah prioritas, update ke CEO.</span></div>
+  </div>
+  <div class="dl"><b>Deliverables</b><ol><li>Business &amp; organizational overview</li><li>HR current state assessment</li><li>Management interview summary</li><li>Organizational structure mapping</li><li>Initial HR issue register</li></ol></div>
+ </div>
+
+ <div class="phase">
+  <div class="ph">Day 8–14<small>Analyze &amp; prioritize</small><p style="font-size:15px;margin-top:10px;color:var(--mute);font-weight:400">Temukan akar masalah, tentukan prioritas.</p></div>
+  <div class="days">
+   <div class="day"><b>Day 8–9</b><span>Interview SPV: kondisi operasional, kendala implementasi, efektivitas controlling, bandingkan perspektif Manager vs SPV.</span></div>
+   <div class="day"><b>Day 10</b><span>Manpower productivity: manpower per divisi, labor cost, revenue dan GP per employee, workload dan overtime.</span></div>
+   <div class="day"><b>Day 11</b><span>Job accountability: review jobdesc, tanggung jawab tumpang tindih, pekerjaan tanpa PIC, kewenangan Manager dan SPV.</span></div>
+   <div class="day"><b>Day 12</b><span>Leadership assessment: planning, eksekusi, problem-solving, people management, competency gaps.</span></div>
+   <div class="day"><b>Day 13</b><span>SOP &amp; performance review: audit SOP, review KPI, monitoring, reward dan punishment, governance gaps.</span></div>
+   <div class="day c"><b>Day 14</b><span>Management diagnostic review: presentasi temuan, validasi masalah, konfirmasi akar, tentukan prioritas.</span></div>
+  </div>
+  <div class="dl"><b>Deliverables</b><ol><li>HR &amp; organizational gap analysis</li><li>Manpower productivity analysis</li><li>Leadership assessment matrix</li><li>Job accountability assessment</li><li>SOP &amp; performance management gap analysis</li><li>Priority improvement matrix</li></ol></div>
+ </div>
+
+ <div class="phase">
+  <div class="ph">Day 15–21<small>Design &amp; initiate</small><p style="font-size:15px;margin-top:10px;color:var(--mute);font-weight:400">Bangun sistem, jalankan quick wins dari hasil diagnosis.</p></div>
+  <div class="days">
+   <div class="day"><b>Day 15–16</b><span>Organizational design: draft jobdesc, accountability matrix, PIC proses, kebutuhan standardisasi fungsi.</span></div>
+   <div class="day"><b>Day 17</b><span>Performance design: KPI framework, hubungkan KPI perusahaan-divisi-individu, mekanisme monitoring dan review.</span></div>
+   <div class="day"><b>Day 18</b><span>Governance &amp; SOP: SOP prioritas, rencana pengembangan, process owner, mekanisme kontrol.</span></div>
+   <div class="day"><b>Day 19</b><span>Leadership development: kebutuhan training, prioritas kompetensi, intervensi pengembangan.</span></div>
+   <div class="day"><b>Day 20</b><span>Dashboard: HR dashboard, manpower dashboard, issue monitoring, action plan tracker.</span></div>
+   <div class="day c"><b>Day 21</b><span>HR improvement initiative review: presentasi rancangan, validasi draft KPI dan accountability, quick wins, minta persetujuan.</span></div>
+  </div>
+  <div class="dl"><b>Deliverables</b><ol><li>Draft job description &amp; accountability matrix</li><li>Draft KPI framework</li><li>SOP development priority list</li><li>Leadership development plan</li><li>HR monitoring dashboard</li><li>Quick wins progress report</li></ol></div>
+ </div>
+
+ <div class="phase">
+  <div class="ph">Day 22–30<small>Align, validate &amp; execute</small><p style="font-size:15px;margin-top:10px;color:var(--mute);font-weight:400">Rancangan disepakati management, rencana implementasi jelas.</p></div>
+  <div class="days">
+   <div class="day"><b>Day 22–24</b><span>Management validation: jobdesc, KPI, PIC dan kewenangan; sesuaikan dengan kebutuhan bisnis.</span></div>
+   <div class="day"><b>Day 25–27</b><span>Roadmap 90 hari: inisiatif strategis, PIC, timeline, target keberhasilan, kebutuhan anggaran dan dukungan.</span></div>
+   <div class="day"><b>Day 28–29</b><span>Siapkan executive summary, temuan organisasi, analisis manpower, leadership assessment, rekomendasi dan expected impact.</span></div>
+   <div class="day c"><b>Day 30</b><span>Executive HR review: hasil assessment, prioritas, quick wins, roadmap 90 hari, persetujuan program prioritas.</span></div>
+  </div>
+  <div class="dl"><b>Deliverables</b><ol><li>30-day HR diagnostic report</li><li>HR transformation roadmap</li><li>Management alignment &amp; action plan</li><li>HR KPI &amp; monitoring framework</li><li>Quick wins implementation report</li></ol></div>
+ </div>
+</div></section>
+
+<section id="meeting" class="band"><div class="wrap">
+ <h2>Diagnosis tidak boleh hanya dari dokumen: tujuh meeting formal dan ritme mingguan menjaga alignment</h2>
+ <div class="scroll" style="margin-top:14px">
+  <table class="stack">
+   <thead><tr><th>Hari</th><th>Meeting</th><th>Peserta</th><th class="n">Durasi</th><th>Agenda inti</th><th>Output</th></tr></thead>
+   <tbody>
+    <tr><td>Day 1</td><td>CEO alignment</td><td>CEO</td><td class="n">60–90 mnt</td><td>Arah bisnis 2027, mandat HR, organizational dan leadership challenges, prioritas Sales &amp; CC, kontribusi HR, akses data</td><td>CEO expectation &amp; strategic alignment notes</td></tr>
+    <tr><td>Day 3</td><td>HR internal alignment</td><td>HR GM, HR SPV, HR Generalist, tim terkait</td><td class="n">60 mnt</td><td>Struktur HR, workflow, recruitment, payroll, employee relations, administrasi, tantangan, peluang perbaikan</td><td>HR function mapping &amp; initial gap assessment</td></tr>
+    <tr><td>Day 5–6</td><td>Interview Manager</td><td>Seluruh Manager</td><td class="n">45–60 mnt/org</td><td>Target, tantangan, manpower, produktivitas, leadership, KPI, dukungan HR</td><td>Management interview summary</td></tr>
+    <tr><td>Day 8–9</td><td>Interview SPV</td><td>Seluruh SPV</td><td class="n">30–45 mnt/org</td><td>Alokasi kerja harian, kendala operasional, supervisi, kejelasan tanggung jawab, monitoring, koordinasi Manager-SPV, kewenangan</td><td>Operational reality assessment</td></tr>
+    <tr><td>Day 14</td><td>Management diagnostic review</td><td>CEO dan seluruh Manager</td><td class="n">60–90 mnt</td><td>Temuan awal, accountability gaps, manpower productivity, leadership, Sales &amp; CC, inisiatif prioritas</td><td>Management-validated priority issues</td></tr>
+    <tr><td>Day 21</td><td>HR improvement initiative review</td><td>CEO dan Manager terkait</td><td class="n">60 mnt</td><td>Usulan perbaikan, job accountability, KPI, SOP, leadership development, quick wins, approval</td><td>Approved initial HR initiatives</td></tr>
+    <tr><td>Day 30</td><td>Executive HR review</td><td>CEO</td><td class="n">60–90 mnt</td><td>Executive summary, temuan 30 hari, gap, manpower, leadership, Sales &amp; CC, rekomendasi, roadmap 90 hari, keputusan</td><td>CEO alignment &amp; 90-day HR transformation roadmap</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div>
+   <h3>Ritme berulang</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Frekuensi</th><th>Meeting</th><th>Peserta</th><th class="n">Durasi</th></tr></thead><tbody>
+    <tr><td>Mingguan</td><td>CEO progress update</td><td>CEO</td><td class="n">15–30 mnt</td></tr>
+    <tr><td>Mingguan</td><td>HR internal review</td><td>Tim HR</td><td class="n">30 mnt</td></tr>
+    <tr><td>Mingguan</td><td>Priority division follow-up</td><td>Manager terkait</td><td class="n">30 mnt</td></tr>
+    <tr><td>Bulanan</td><td>Organizational performance review</td><td>CEO &amp; Manager</td><td class="n">60–90 mnt</td></tr>
+   </tbody></table></div>
+   <p style="font-size:14px;color:var(--mute);margin-top:8px">CEO update mingguan jatuh di Day 7, 14, dan 21. Day 30 untuk executive review.</p>
+  </div>
+  <div>
+   <div class="think" style="margin-top:0"><b>Cara berpikir interview:</b> Manager memberi perspektif strategi dan manajemen; SPV memberi perspektif implementasi dan kondisi lapangan. Gap organisasi justru muncul saat dua jawaban itu dibandingkan.</div>
+   <details><summary>Pertanyaan untuk Manager (10)</summary><ol><li>Apa tiga tanggung jawab terbesar divisi Anda?</li><li>Apa target utama divisi Anda tahun 2027?</li><li>Bagaimana target tersebut diterjemahkan menjadi action plan?</li><li>Apa kendala terbesar dalam mencapai target?</li><li>Apakah manpower dan kompetensi tim sudah sesuai kebutuhan?</li><li>Apakah pembagian tanggung jawab sudah jelas?</li><li>Bagaimana produktivitas tim diukur?</li><li>Pekerjaan apa yang bisa disederhanakan atau diotomatisasi?</li><li>Apa dukungan HR yang paling dibutuhkan?</li><li>Apa satu perubahan yang paling ingin Anda lakukan di divisi?</li></ol></details>
+   <details><summary>Pertanyaan untuk SPV (7)</summary><ol><li>Bagaimana Anda membagi pekerjaan harian?</li><li>Bagaimana Anda memastikan target tim tercapai?</li><li>Bagaimana Anda mengontrol kinerja anggota?</li><li>Apa masalah yang paling sering terjadi?</li><li>Apakah Anda memiliki kewenangan untuk menyelesaikan masalah?</li><li>Keputusan apa yang masih harus menunggu Manager?</li><li>Apakah Anda memahami KPI pribadi dan tim?</li></ol></details>
+  </div>
+ </div>
+</div></section>
+
+<section id="quick" class="band"><div class="wrap">
+ <h2>Quick wins harus membuktikan perubahan, bukan sekadar dokumen selesai</h2>
+ <p class="lead">Target: minimal tiga inisiatif mulai berjalan, dan semua inisiatif prioritas punya PIC serta target selesai.</p>
+ <div class="two" style="margin-top:12px">
+  <div class="scroll"><table class="stack"><thead><tr><th>Inisiatif</th><th>Bukti hasil</th></tr></thead><tbody>
+   <tr><td>HR issue register</td><td>Semua masalah prioritas punya PIC dan deadline</td></tr>
+   <tr><td>Manpower dashboard</td><td>Data manpower dan labor cost terpetakan</td></tr>
+   <tr><td>Job accountability</td><td>Posisi prioritas punya tanggung jawab jelas</td></tr>
+   <tr><td>Weekly manager review</td><td>Manager mulai melaporkan progres dan kendala</td></tr>
+   <tr><td>SOP priority mapping</td><td>SOP kritis punya owner dan timeline</td></tr>
+   <tr><td>Sales &amp; CC diagnostic</td><td>Baseline produktivitas dua divisi tersedia</td></tr>
+  </tbody></table></div>
+  <div class="card">
+   <h3>Scorecard pribadi Jr HR Manager, 30 hari</h3>
+   <div style="display:grid;gap:10px;margin-top:10px">
+    <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>HR diagnostic &amp; data accuracy</span><b>25%</b></div><div class="bar" style="width:100%"></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Business &amp; organizational understanding</span><b>20%</b></div><div class="bar" style="width:80%"></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Strategic HR planning</span><b>20%</b></div><div class="bar" style="width:80%"></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Quick wins &amp; implementation</span><b>20%</b></div><div class="bar" style="width:80%"></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Stakeholder &amp; CEO alignment</span><b>15%</b></div><div class="bar" style="width:60%"></div></div>
+   </div>
+   <div class="k">Kriteria sukses</div>
+   <ol style="font-size:15px"><li>Paham model bisnis dan kontribusi tiap Business Unit</li><li>Assessment area HR dan organisasi prioritas selesai</li><li>Roadmap implementasi 90 hari jadi</li><li>Minimal tiga quick wins berjalan</li><li>CEO align dengan prioritas transformasi</li></ol>
+   <p style="font-size:13px;color:var(--mute);margin:8px 0 0">Usulan scorecard pribadi, bukan KPI resmi perusahaan.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">HR monitoring dashboard untuk CEO: enam bagian</h3>
+ <div class="grid3" style="margin-top:10px">
+  <div class="card"><b>Manpower overview</b><p style="margin:4px 0 0">Total karyawan, manpower per divisi, movement, vacancy, labor cost</p></div>
+  <div class="card"><b>People productivity</b><p style="margin:4px 0 0">Revenue dan GP per employee, labor cost ratio, overtime, workload</p></div>
+  <div class="card"><b>Organizational effectiveness</b><p style="margin:4px 0 0">Coverage jobdesc, accountability, SOP; status isu organisasi</p></div>
+  <div class="card"><b>Performance management</b><p style="margin:4px 0 0">KPI coverage, review completion, target achievement, corrective action</p></div>
+  <div class="card"><b>Leadership development</b><p style="margin:4px 0 0">Leadership assessment, competency gaps, prioritas training</p></div>
+  <div class="card"><b>HR operational performance</b><p style="margin:4px 0 0">Recruitment SLA, payroll accuracy, attendance, turnover, HR service SLA</p></div>
+ </div>
+ <div class="think"><b>Syarat tiap indikator:</b> punya baseline, target, PIC, periode pengukuran, dan sumber data. Tanpa lima ini, angka belum layak masuk dashboard.</div>
+</div></section>
+
+<section id="90" class="band"><div class="wrap">
+ <h2>Setelah 30 hari: bangun sistemnya di bulan kedua, ukur dampaknya di bulan ketiga</h2>
+ <div class="grid3" style="margin-top:14px">
+  <div class="card"><h3>Day 1–30 · Understand &amp; diagnose</h3><p><b>Know the organization.</b></p><ul><li>Pahami bisnis dan organisasi</li><li>HR diagnostic</li><li>Identifikasi akar masalah</li><li>Analisis manpower productivity</li><li>Evaluasi leadership</li><li>Tentukan prioritas transformasi</li></ul><div class="k">Hasil</div><p>Organizational clarity dan prioritas perbaikan yang disetujui.</p></div>
+  <div class="card"><h3>Day 31–60 · Build &amp; implement</h3><p><b>Establish the system.</b></p><ul><li>Standardisasi job description</li><li>Implementasi accountability matrix</li><li>Implementasi KPI prioritas</li><li>Weekly performance review</li><li>Pengembangan SOP kritis</li><li>Leadership development intervention</li><li>Perbaikan Sales dan Customer Care</li></ul><div class="k">Hasil</div><p>Sistem kerja mulai jalan, tanggung jawab makin jelas.</p></div>
+  <div class="card"><h3>Day 61–90 · Evaluate &amp; optimize</h3><p><b>Measure the impact.</b></p><ul><li>Evaluasi produktivitas manpower</li><li>Evaluasi efektivitas leadership</li><li>Evaluasi implementasi KPI dan SOP</li><li>Identifikasi peluang efisiensi</li><li>Perbaikan berbasis hasil ukur</li><li>Susun HR Strategic Plan 2027</li></ul><div class="k">Hasil</div><p>HR punya monitoring terukur dan bisa menunjukkan kontribusi ke kinerja bisnis.</p></div>
+ </div>
+ <div class="two" style="margin-top:26px">
+  <div>
+   <h3>Presentasi Day 30: "Fantech 2027 — People &amp; Organizational Effectiveness"</h3>
+   <p style="color:var(--mute)">30-day diagnostic &amp; 90-day transformation roadmap</p>
+   <ol style="columns:2;column-gap:28px;font-size:15px"><li>Executive summary</li><li>Business direction &amp; HR alignment</li><li>Current organizational condition</li><li>Manpower &amp; labor productivity</li><li>Leadership effectiveness</li><li>Sales &amp; Customer Care diagnostic</li><li>HR governance &amp; process gaps</li><li>Top five organizational issues</li><li>Recommended strategic initiatives</li><li>90-day implementation roadmap</li><li>Required management decisions</li><li>Expected business impact</li></ol>
+   <div class="think"><b>Presentasi harus menjawab:</b> apa masalah utamanya, apa akarnya, apa dampaknya ke bisnis, apa yang diperbaiki, siapa yang bertanggung jawab, bagaimana hasilnya diukur. Ini lima pertanyaan berpikir tadi, versi CEO.</div>
+  </div>
+  <div class="card">
+   <h3>Lima keputusan yang diminta dari CEO</h3>
+   <ol><li>Persetujuan prioritas transformasi HR</li><li>Mandat standardisasi job accountability</li><li>Dukungan implementasi performance monitoring</li><li>Akses data keuangan dan operasional</li><li>Kesepakatan mekanisme evaluasi leadership dan HR</li></ol>
+  </div>
+ </div>
+</div></section>
+
+<section id="rambu" class="band close"><div class="wrap">
+ <h2>Rambu kerja: pahami sebelum mengubah, ukur sebelum mengklaim</h2>
+ <div class="princ">
+  <div class="pr"><b>Understand before changing</b><span>Jangan kritik sistem berjalan atau restrukturisasi sebelum paham kebutuhan.</span></div>
+  <div class="pr"><b>Diagnose before solving</b><span>KPI butuh job accountability; training butuh competency gap analysis.</span></div>
+  <div class="pr"><b>Measure before claiming</b><span>Tidak klaim efisiensi tanpa baseline; tidak sampaikan temuan tanpa data.</span></div>
+  <div class="pr"><b>Align before implementing</b><span>Validasi ke CEO dan Manager sebelum eksekusi.</span></div>
+ </div>
+ <div class="two">
+  <div>
+   <h3>Sepuluh hal yang dihindari</h3>
+   <ol style="color:#dbeaf6;font-size:15px"><li>Langsung mengkritik sistem HR yang berjalan</li><li>Restrukturisasi sebelum memahami kebutuhan organisasi</li><li>Membuat KPI tanpa job accountability</li><li>Membuat training tanpa competency gap analysis</li><li>Membuat punishment tanpa dasar aturan dan proses jelas</li><li>Mengklaim efisiensi sebelum punya baseline</li><li>Mengambil alih tanggung jawab Manager</li><li>Menyampaikan temuan tanpa data pendukung</li><li>Menjanjikan hasil di luar kewenangan HR</li><li>Menjadikan HR fungsi yang hanya menyetujui semua keputusan management</li></ol>
+  </div>
+  <div>
+   <h3>Definisi sukses hari ke-30</h3>
+   <p class="lead">Bukan banyaknya dokumen, tapi kejelasan yang HR berikan tentang:</p>
+   <p><span class="pill">Business direction</span><span class="pill">Organizational structure</span><span class="pill">Job accountability</span><span class="pill">Leadership effectiveness</span><span class="pill">People productivity</span><span class="pill">Performance management</span><span class="pill">HR governance</span><span class="pill">Strategic improvement priorities</span></p>
+   <p style="color:#dbeaf6">Di akhir hari ke-30, CEO punya gambaran jelas tentang kondisi organisasi, akar masalah, risiko, prioritas perbaikan, dan langkah konkret untuk menaikkan produktivitas dan profitabilitas.</p>
+   <p style="font-size:24px;font-weight:300;line-height:1.25;color:var(--sky);margin-top:18px">"Don't just manage people. Build an organization that delivers results."</p>
+   <p style="font-weight:700;color:#fff">Win 2027 with Fantech.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+</body>
+</html>
